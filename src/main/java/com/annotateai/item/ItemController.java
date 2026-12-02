@@ -2,10 +2,10 @@ package com.annotateai.item;
 
 import jakarta.validation.Valid;
 import org.springframework.data.domain.*;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springdoc.core.annotations.ParameterObject;
 
 @RestController
 @RequestMapping("/api/items")
@@ -22,9 +22,7 @@ public class ItemController {
     }
 
     @GetMapping
-    public Page<ItemResponse> list(
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
-            Pageable pageable) {
+    public Page<ItemResponse> list(@ParameterObject Pageable pageable) {
         return service.list(pageable).map(ItemResponse::from);
     }
 
