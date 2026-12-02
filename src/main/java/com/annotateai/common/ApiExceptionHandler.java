@@ -1,5 +1,6 @@
 package com.annotateai.common;
 
+import com.annotateai.annotation.AlreadyReviewedException;
 import com.annotateai.auth.UsernameTakenException;
 import com.annotateai.item.ItemNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -29,5 +30,11 @@ public class ApiExceptionHandler {
         e.getBindingResult().getFieldErrors()
             .forEach(f -> fields.put(f.getField(), f.getDefaultMessage()));
         return Map.of("errors", fields);
+    }
+
+    @ExceptionHandler(AlreadyReviewedException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> alreadyReviewed(AlreadyReviewedException e) {
+        return Map.of("error", e.getMessage());
     }
 }
