@@ -1,6 +1,8 @@
 package com.annotateai.item;
 
+import com.annotateai.classifier.Suggestion;
 import com.annotateai.user.User;
+import com.annotateai.classifier.Category;
 import jakarta.persistence.*;
 import java.time.Instant;
 
@@ -20,6 +22,11 @@ public class Item {
     @Column(nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
+    @Enumerated(EnumType.STRING)
+    private Category suggestedLabel;
+
+    private Double confidence;
+
     protected Item() {}
 
     public Item(String text, User createdBy) {
@@ -28,6 +35,17 @@ public class Item {
     }
 
     public Long getId() { return id; }
+
     public String getText() { return text; }
+
     public Instant getCreatedAt() { return createdAt; }
+
+    public void applySuggestion(Suggestion s) {
+        this.suggestedLabel = s.label();
+        this.confidence = s.confidence();
+    }
+
+    public Category getSuggestedLabel() { return suggestedLabel; }
+
+    public Double getConfidence() { return confidence; }
 }

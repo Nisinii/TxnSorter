@@ -36,7 +36,8 @@ class ItemControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"text\":\"UBER TRIP 12.50 SEK\"}"))
             .andExpect(status().isCreated())
-            .andExpect(jsonPath("$.text").value("UBER TRIP 12.50 SEK"));
+            .andExpect(jsonPath("$.text").value("UBER TRIP 12.50 SEK"))
+            .andExpect(jsonPath("$.suggestedLabel").value("TRANSPORT"));
 
         mvc.perform(get("/api/items").with(httpBasic("tester", "password123")))
             .andExpect(status().isOk())
