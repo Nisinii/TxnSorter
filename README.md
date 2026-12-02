@@ -1,6 +1,6 @@
-# annotate-ai
+# TxnSorter: Transaction Classification and Review API
 
-![CI](https://github.com/Nisinii/annotate-ai/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Nisinii/TxnSorter/actions/workflows/ci.yml/badge.svg)
 
 A backend service that sorts bank transactions into categories and lets a person review the result. Each review is saved, so the service can show how often the classifier was right.
 
